@@ -1,0 +1,91 @@
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+
+export default function App() {
+return (
+<div className="min-h-screen bg-neutral-100 text-neutral-800">
+{/* Hero */}
+<section className="px-6 py-20 text-center max-w-4xl mx-auto">
+<motion.h1
+initial={{ opacity: 0, y: 20 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 0.6 }}
+className="text-4xl font-semibold mb-4"
+>
+Custom 3D Printed Building Models
+</motion.h1>
+<p className="text-lg text-neutral-600 mb-8">
+High‑quality architectural 3D prints made from your drawings and files.
+</p>
+<Button className="rounded-2xl px-6">Request a Quote</Button>
+</section>
+
+
+{/* How it works */}
+<section className="bg-white py-16">
+<div className="max-w-5xl mx-auto px-6 grid md:grid-cols-3 gap-6">
+{["Send Files", "3D Design & Print", "Careful Shipping"].map((step, i) => (
+<Card key={i} className="rounded-2xl shadow-sm">
+<CardContent className="p-6">
+<h3 className="font-medium text-xl mb-2">{step}</h3>
+<p className="text-neutral-600">
+{i === 0 && "Provide drawings, plans, or 3D files."}
+{i === 1 && "We model, refine, and professionally 3D print your building."}
+{i === 2 && "Your model is packaged securely and shipped to you."}
+</p>
+</CardContent>
+</Card>
+))}
+</div>
+</section>
+
+
+{/* Gallery */}
+<section className="py-16 max-w-6xl mx-auto px-6">
+<h2 className="text-3xl font-semibold mb-8 text-center">Previous Projects</h2>
+<div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+{[1, 2, 3].map((i) => (
+<div key={i} className="bg-neutral-200 rounded-2xl h-48 flex items-center justify-center text-neutral-500">
+Image Placeholder
+</div>
+))}
+</div>
+</section>
+
+
+{/* Reviews */}
+<section className="bg-white py-16">
+<div className="max-w-4xl mx-auto px-6">
+<h2 className="text-3xl font-semibold mb-8 text-center">Client Reviews</h2>
+<div className="grid md:grid-cols-2 gap-6">
+{["Excellent quality and detail!", "Very professional and fast turnaround."].map((review, i) => (
+<Card key={i} className="rounded-2xl shadow-sm">
+<CardContent className="p-6">
+<p className="text-neutral-700">“{review}”</p>
+</CardContent>
+</Card>
+))}
+</div>
+</div>
+</section>
+
+
+{/* Contact */}
+<section className="py-20 max-w-3xl mx-auto px-6 text-center">
+<h2 className="text-3xl font-semibold mb-4">Contact</h2>
+<p className="text-neutral-600 mb-6">
+To request a quote, email us with your building files and specifications.
+</p>
+{/* Replace with your email */}
+<p className="font-medium">your@email.com</p>
+</section>
+
+
+<footer className="py-6 text-center text-sm text-neutral-500">
+© {new Date().getFullYear()} Custom 3D Building Prints
+</footer>
+</div>
+);
+}
